@@ -59,7 +59,10 @@ export default function Navbar({ onSearch }: NavbarProps) {
 
       {/* Center: Search & Navigation */}
       <div className="flex items-center gap-4 flex-1 max-w-2xl justify-center px-4">
-        <button className="bg-spotify-light-zinc p-3 rounded-full hover:scale-105 transition-transform">
+        <button 
+          suppressHydrationWarning
+          className="bg-spotify-light-zinc p-3 rounded-full hover:scale-105 transition-transform"
+        >
           <House className="w-6 h-6 text-white" />
         </button>
         <div className="relative flex-1 group">
@@ -70,6 +73,7 @@ export default function Navbar({ onSearch }: NavbarProps) {
             type="text"
             value={searchQuery}
             onChange={handleSearchChange}
+            suppressHydrationWarning
             className="block w-full pl-10 pr-3 py-3 bg-spotify-light-zinc border-none rounded-full text-sm placeholder-spotify-text-secondary text-white focus:ring-2 focus:ring-white transition-all hover:bg-spotify-card-hover"
             placeholder="What do you want to play?"
           />
@@ -79,21 +83,27 @@ export default function Navbar({ onSearch }: NavbarProps) {
       {/* Right side: Auth & Actions */}
       <div className="flex items-center gap-4">
         <div className="hidden lg:flex items-center gap-6 text-sm font-bold text-spotify-text-secondary">
-          <button className="hover:text-white transition-colors">Premium</button>
-          <button className="hover:text-white transition-colors">Support</button>
-          <button className="hover:text-white transition-colors">Download</button>
+          <button suppressHydrationWarning className="hover:text-white transition-colors">Premium</button>
+          <button suppressHydrationWarning className="hover:text-white transition-colors">Support</button>
+          <button suppressHydrationWarning className="hover:text-white transition-colors">Download</button>
         </div>
         
         <div className="h-6 w-[1px] bg-spotify-light-zinc mx-2 hidden lg:block"></div>
 
         {user ? (
           <div className="flex items-center gap-4">
-            <button className="flex items-center gap-1 text-sm font-bold hover:scale-105 transition-transform">
+            <button 
+              suppressHydrationWarning
+              className="flex items-center gap-1 text-sm font-bold hover:scale-105 transition-transform"
+            >
               <ArrowDownToLine className="w-5 h-5" />
               <span className="hidden sm:inline">Install App</span>
             </button>
             <div className="relative group">
-              <button className="w-10 h-10 rounded-full overflow-hidden border-2 border-transparent hover:border-white transition-all">
+              <button 
+                suppressHydrationWarning
+                className="w-10 h-10 rounded-full overflow-hidden border-2 border-transparent hover:border-white transition-all"
+              >
                 <Image 
                   src={user.photoURL || "https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y"} 
                   alt={user.displayName || "User"} 
@@ -104,6 +114,7 @@ export default function Navbar({ onSearch }: NavbarProps) {
               <div className="absolute right-0 top-12 w-48 bg-spotify-card rounded-md shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none group-hover:pointer-events-auto p-1 border border-zinc-800">
                 <button 
                   onClick={handleLogout}
+                  suppressHydrationWarning
                   className="w-full text-left px-4 py-2 text-sm hover:bg-spotify-card-hover rounded"
                 >
                   Log out
@@ -113,9 +124,10 @@ export default function Navbar({ onSearch }: NavbarProps) {
           </div>
         ) : (
           <div className="flex items-center gap-4">
-            <button className="text-spotify-text-secondary font-bold hover:text-white transition-colors text-sm">Sign up</button>
+            <button suppressHydrationWarning className="text-spotify-text-secondary font-bold hover:text-white transition-colors text-sm">Sign up</button>
             <button 
               onClick={handleLogin}
+              suppressHydrationWarning
               className="bg-white text-black font-bold px-8 py-3 rounded-full hover:scale-105 transition-transform text-sm"
             >
               Log in

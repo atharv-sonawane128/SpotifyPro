@@ -94,6 +94,7 @@ export default function Player({ currentTrack }: PlayerProps) {
           <SkipBack className="w-5 h-5 text-spotify-text-secondary hover:text-white fill-current cursor-pointer transition-colors" />
           <button 
             onClick={togglePlay}
+            suppressHydrationWarning
             className="w-8 h-8 bg-white rounded-full flex items-center justify-center hover:scale-105 transition-transform"
           >
             {isPlaying ? (

@@ -70,7 +70,7 @@ export default function Home() {
             <h2 className="text-2xl font-bold hover:underline cursor-pointer">
               {searchQuery ? `Results for "${searchQuery}"` : "Trending songs"}
             </h2>
-            {!searchQuery && <button className="text-sm font-bold text-spotify-text-secondary hover:underline transition-all">Show all</button>}
+            {!searchQuery && <button suppressHydrationWarning className="text-sm font-bold text-spotify-text-secondary hover:underline transition-all">Show all</button>}
           </div>
           
           {loading ? (
@@ -112,7 +112,7 @@ export default function Home() {
           <section className="mb-12">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-2xl font-bold hover:underline cursor-pointer">Popular artists</h2>
-              <button className="text-sm font-bold text-spotify-text-secondary hover:underline transition-all">Show all</button>
+              <button suppressHydrationWarning className="text-sm font-bold text-spotify-text-secondary hover:underline transition-all">Show all</button>
             </div>
             
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
